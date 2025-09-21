@@ -1,0 +1,185 @@
+
+<div class="container mt-1">
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-10">
+      <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-secondary text-white text-center">
+          <h3 class="mb-0">Employee Form</h3>
+        </div>
+
+        <div class="card-body">
+          <form #form="ngForm" (ngSubmit)="form.valid && onSubmit()">
+
+            <h5 class="mb-3 text-secondary border-bottom pb-2">Personal Information</h5>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" name="firstName" placeholder="Enter First Name"
+                       required #firstName="ngModel" [(ngModel)]="data.firstName">
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['firstName']?.errors?.['required']">
+                  First Name is required
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" name="lastName" placeholder="Enter Last Name"
+                       required #lastName="ngModel" [(ngModel)]="data.lastName">
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['lastName']?.errors?.['required']">
+                  Last Name is required
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+             
+               <div class="col-md-6 mb-3">
+                 <label class="form-label">Date of Birth</label>
+                   <input type="date" class="form-control" name="dob" required #dob="ngModel"
+                   [(ngModel)]="data.dob" (change)="onDobChange($event)">
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['dob']?.errors?.['required']">
+                    Date of Birth is required
+                   </div>
+                  <div class="text-danger small" *ngIf="dobError">{{ dobError }}</div>
+                  </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Joining Date</label>
+                <input type="date" class="form-control" name="joiningDate" required #joiningDate="ngModel"
+                       [(ngModel)]="data.joiningDate" (change)="validateJoiningDate($event)">
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['joiningDate']?.errors?.['required']">
+                  Joining Date is required
+                </div>
+                <div class="text-danger small" *ngIf="joiningDateError">{{ joiningDateError }}</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4 mb-3">
+                <label class="form-label">Gender</label><br>
+                <div class="form-check form-check-inline">
+                  <input type="radio" class="form-check-input" name="gender" value="Male"
+                         required #gender="ngModel" [(ngModel)]="data.gender">
+                  <label class="form-check-label">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input type="radio" class="form-check-input" name="gender" value="Female"
+                         [(ngModel)]="data.gender">
+                  <label class="form-check-label">Female</label>
+                </div>
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['gender']?.errors?.['required']">
+                  Gender is required
+                </div>
+              </div>
+
+              <div class="col-md-2 mb-3">
+                <label class="form-label">Marital Status</label>
+                <select class="form-select" name="maritalStatus" required #maritalStatus="ngModel"
+                        [(ngModel)]="data.maritalStatus">
+                  <option value="" disabled selected>Select</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                </select>
+                <div class="text-danger small" *ngIf="form.submitted && form.controls['maritalStatus']?.errors?.['required']">
+                  Marital Status is required
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-3">
+                  <label class="form-label">Age</label>
+              <input type="number" class="form-control" name="age" required #age="ngModel"
+                    [(ngModel)]="data.age" readonly>
+               <div class="text-danger small" *ngIf="form.submitted && form.controls['age']?.errors?.['required']">
+               Age is required
+                 </div>
+                </div>
+               </div>
+
+            <h5 class="mb-3 text-secondary border-bottom pb-2">Contact Information</h5>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" name="email" placeholder="Enter Email"
+                     required #email="ngModel" [(ngModel)]="data.email"
+                     pattern="^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,4}$">
+              <div class="text-danger small" *ngIf="form.submitted && form.controls['email']?.errors?.['required']">
+                Email is required
+              </div>
+              <div class="text-danger small" *ngIf="form.submitted && form.controls['email']?.errors?.['pattern']">
+                Invalid Email format
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="text" class="form-control" name="phoneNumber" placeholder="Enter Phone Number"
+                     required #phoneNumber="ngModel" [(ngModel)]="data.phoneNumber"
+                     pattern="^((91-?)|0)?[0-9]{10}$">
+              <div class="text-danger small" *ngIf="form.submitted && form.controls['phoneNumber']?.errors?.['required']">
+                Phone Number is required
+              </div>
+              <div class="text-danger small" *ngIf="form.submitted && form.controls['phoneNumber']?.errors?.['pattern']">
+                Invalid Phone Number
+              </div>
+            </div>
+
+            <h5 class="mb-3 text-secondary border-bottom pb-2">Address Details</h5>
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <textarea class="form-control" name="address" placeholder="Enter Address"
+                        required #address="ngModel" [(ngModel)]="data.address"></textarea>
+              <div class="text-danger small" *ngIf="form.submitted && form.controls['address']?.errors?.['required']">
+                Address is required
+              </div>
+            </div>
+
+            <div class="row d-flex">
+              <div class="col-md-4 mb-4">
+                <label class="form-label">Country</label>
+                <select class="form-select" name="countryName" required [(ngModel)]="data.countryName"
+                        #countryName="ngModel" (change)="onCountryChange($event)">
+                  <option value="">-- Select Country --</option>
+                  <option *ngFor="let c of countries" [value]="c.countryName"  [attr.data-code]="c.countryCode">{{ c.countryName }}</option>
+                </select>
+                <div class="text-danger small" *ngIf="form.submitted && countryName.errors?.['required']">
+                  Country is required
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-4">
+                <label class="form-label">State</label>
+                <select class="form-select" name="statename" required [(ngModel)]="data.statename"
+                        #statename="ngModel" (change)="onStateChange($event)">
+                  <option value="">-- Select State --</option>
+                  <option *ngFor="let s of states" [value]="s.statename"   [attr.data-code]="s.statecode">{{ s.statename }}</option>
+                </select>
+                <div class="text-danger small" *ngIf="form.submitted && statename.errors?.['required']">
+                  State is required
+                </div>
+              </div>
+
+              <div class="col-md-4 mb-4">
+                <label class="form-label">City</label>
+                <select class="form-select" name="cityname" required [(ngModel)]="data.cityname"
+                        #cityname="ngModel">
+                  <option value="">-- Select City --</option>
+                  <option *ngFor="let c of cities" [value]="c.cityname">{{ c.cityname }}</option>
+                </select>
+                <div class="text-danger small" *ngIf="form.submitted && cityname.errors?.['required']">
+                  City is required
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+              <button type="button" class="btn btn-secondary" (click)="goBack()">Emp List</button>
+              <button type="submit" class="btn btn-success" [disabled]="dobError !== null">Submit</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

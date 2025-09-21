@@ -1,0 +1,19 @@
+<div class="d-flex">
+  <nav class="sidebar bg-dark text-white p-2">
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+           class="nav-link text-white">Emp Form</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/helper" routerLinkActive="active" class="nav-link text-white">
+          Emp List
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="flex-grow-1 p-3">
+    <router-outlet></router-outlet>
+  </div>
+</div>

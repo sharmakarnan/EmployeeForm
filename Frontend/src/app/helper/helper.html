@@ -1,0 +1,56 @@
+<h3 class="text-center mt-4">Employee List Details</h3>
+
+<div class="text-start mt-3 mb-2">
+  <button class="btn btn-secondary" (click)="goBack()">Home</button>
+</div>
+
+<table class="table table-bordered table-striped table-hover mt-3" >
+  <thead class="table-dark">
+    <tr>
+      <th>Sl No</th>
+      <th>FirstName</th>
+      <th>LastName</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>DOB</th>
+      <th>Age</th>
+      <th>Joining Date</th>
+      <th>Gender</th>
+      <th>Marital Status</th>
+      <th>Address</th>
+      <th>Country</th>
+      <th>State</th>
+      <th>City</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let emp of employees; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ emp.firstName }}</td>
+      <td>{{ emp.lastName }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.phoneNumber }}</td>
+      <td>{{ emp.dob | date: 'dd-MM-yyyy' }}</td>
+      <td>{{ getAge(emp.dob) }}</td>
+      <td>{{ emp.joiningDate | date: 'dd-MM-yyyy' }}</td>
+      <td>{{ emp.gender }}</td>
+      <td>{{ emp.maritalStatus }}</td>
+      <td>{{ emp.address }}</td>
+      <td>{{ emp.countryName }}</td>
+      <td>{{ emp.statename }}</td>
+      <td>{{ emp.cityname }}</td>
+      <td>
+        <button class="btn btn-info btn-sm me-1" (click)="viewDetails(emp.id)">View</button>
+        <button class="btn btn-danger btn-sm me-1" (click)="deleteEmp(emp.id)">Delete</button>
+        <button class="btn btn-success btn-sm me-1" (click)="updateEmp(emp.id)">Update</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!employees || employees.length === 0" class="text-center text-muted mt-3">
+  No employee records available.
+</div>
+
+<router-outlet></router-outlet>

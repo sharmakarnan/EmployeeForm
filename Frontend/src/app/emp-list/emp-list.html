@@ -1,0 +1,61 @@
+<div class="container mt-5" >
+  <div class="row">
+    
+    <div class="col-md-6 mb-4">
+      <div class="card shadow rounded">
+        <div class="card-header bg-light text-secondary fw-bold"><h3>Personal Information</h3></div>
+        <div class="card-body">
+          <p><strong>First Name:</strong> {{ employee?.firstName }}</p>
+          <p><strong>Last Name:</strong> {{ employee?.lastName }}</p>
+          <p><strong>Gender:</strong> {{ employee?.gender }}</p>
+          <p><strong>Date of Birth:</strong> {{ employee?.dob | date:'dd-MM-yyyy' }}</p>
+          <p><strong>Age:</strong> {{ employee?.age }}</p>
+          <p><strong>Marital Status:</strong> {{ employee?.maritalStatus }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card shadow rounded">
+        <div class="card-header bg-light text-secondary fw-bold"><h3>Contact Information</h3></div>
+        <div class="card-body">
+          <p><strong>Email:</strong> {{ employee?.email }}</p>
+          <p><strong>Phone:</strong> {{ employee?.phoneNumber }}</p>
+          <p><strong>Address:</strong> {{ employee?.address }}</p>
+          <p><strong>Country:</strong> {{ employee?.countryName }}</p>
+          <p><strong>State:</strong> {{ employee?.statename }}</p>
+          <p><strong>City:</strong> {{ employee?.cityname }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-12 mb-4">
+      <div class="card shadow rounded">
+        <div class="card-header bg-light text-secondary fw-bold"><h3>Job Information</h3></div>
+        <div class="card-body">
+          <p><strong>Date of Joining:</strong> {{ employee?.joiningDate | date:'dd-MM-yyyy' }}</p>
+          <p><strong>Staff ID:</strong> {{ employee?.id }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+    <div class="row"> 
+         <div class="text-end px-3 mt-3">
+            <button class="btn btn-secondary" (click)="goBack()">Back</button>
+          </div>
+         <div class="text-end  mt-3">
+          <button class="btn btn-secondary" (click)="goHome()">Home</button>
+        </div>
+     </div>
+
+</div>
+
+<ng-template #notFound>
+  <div class="text-center text-muted mt-4">
+    Employee not found.
+  </div>
+</ng-template>
+
+<router-outlet></router-outlet>
+
